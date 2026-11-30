@@ -64,7 +64,7 @@ You can **speak or type** - both work the same way.
    (driver, plate, fare, ETA, driver phone, family update, booking ID) or shows a
    **"Book this ride"** button to confirm with one tap.
 3. The board at the top shows the **live fleet** auto-refreshing every 5 s.
-4. Open `http://localhost:8000/#demo` for a sample conversation (presentations).
+4. Open `http://localhost:8009/#demo` for a sample conversation (presentations).
 
 ### Useful endpoints
 

@@ -4,6 +4,7 @@
 
 # Runtime recordings and transcripts
 /recordings_transcription/*
+!/recordings_transcription/.gitkeep
 
 # Python
 __pycache__/

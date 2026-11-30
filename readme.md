@@ -1,6 +1,6 @@
 # Ride Saathi
 
-*RideSaathi – One voice. Every journey. Accessible to everyone.*   
+*RideSaathi - One voice. Every journey. Accessible to everyone.*   
 
 
 Millions of elderly people, people with disabilities and rural communities across India struggle to book transportation independently. Whether travelling to hospitals, markets, workplaces or railway stations, they often find it difficult to navigate multiple apps, compare fares, enter locations and understand booking confirmations. This problem occurs during everyday travel, particularly for people with limited digital literacy or who are more comfortable speaking regional languages.
@@ -15,7 +15,7 @@ Our long-term vision is to connect cabs, autos, bikes, buses, metros, trains and
 
 ---
 
-##  Built — how it works
+##  Built - how it works
 
 ```
  Browser (mic button)                    Docker container (port 8000)
@@ -33,7 +33,7 @@ Our long-term vision is to connect cabs, autos, bikes, buses, metros, trains and
 
 - **Voice in** - Parakeet TDT 0.6B v3 (`model/parakeet-tdt-0.6b-v3`), multilingual incl. Indian languages. Audio is decoded with ffmpeg, so webm/ogg/mp3 all work.
 - **Understanding** - the fine-tuned `xlm-roberta-qa` answers the user's question *over a natural-language snapshot of the live fleet* (driver names, plates, fares, ETAs). It extracts the concrete vehicle, which is matched back to the fleet data. Multilingual keyword heuristics (Hindi/English/Tamil/Telugu/Kannada/Marathi) detect intent (book / cheap / fast / destination).
-- **Taxi data** - no real taxi API exists, so `app/fleet.py` runs a **simulated live provider feed** seeded from `data/taxi_fleet.json`: every 5 s fares drift, ETAs wiggle, vehicles join/leave — exactly what a real provider API would return. Booking, driver details and the family-member notification all come from this feed.
+- **Taxi data** - no real taxi API exists, so `app/fleet.py` runs a **simulated live provider feed** seeded from `data/taxi_fleet.json`: every 5 s fares drift, ETAs wiggle, vehicles join/leave - exactly what a real provider API would return. Booking, driver details and the family-member notification all come from this feed.
 - **Voice out** - the reply is returned as text **and** spoken by the browser (`speechSynthesis`, hi-IN/en-IN voice picked from the user's language).
 - **LangGraph** - `app/graph.py` wires it as `transcribe → understand → (book) → respond`.
 
@@ -44,7 +44,7 @@ docker compose up --build
 # → open http://localhost:8000
 ```
 
-Models are read from `./model` and mounted read-only into the container — they are **not** downloaded at runtime. Model weights are too large for git (see `.gitignore`), so download them into the `model/` folder first:
+Models are read from `./model` and mounted read-only into the container - they are **not** downloaded at runtime. Model weights are too large for git (see `.gitignore`), so download them into the `model/` folder first:
 
 ```bash
 # Parakeet TDT 0.6B v3 (ASR) → model/parakeet-tdt-0.6b-v3/
@@ -53,7 +53,7 @@ Models are read from `./model` and mounted read-only into the container — they
 
 ### Try it
 
-You can **speak or type** — both work the same way.
+You can **speak or type** - both work the same way.
 
 1. Speak (tap the mic, any Indian language) **or** type in the text box:
    - *"Take me to the hospital, book a cheap auto"*
@@ -71,7 +71,7 @@ You can **speak or type** — both work the same way.
 | Endpoint | What it does |
 |---|---|
 | `POST /api/ask` | multipart audio → transcript + reply (text + `tts_lang` for voice) |
-| `POST /api/ask-text` | typed query (same pipeline) — `curl -X POST localhost:8000/api/ask-text -H 'content-type: application/json' -d '{"text":"book a cheap auto to the hospital"}'` |
+| `POST /api/ask-text` | typed query (same pipeline) - `curl -X POST localhost:8000/api/ask-text -H 'content-type: application/json' -d '{"text":"book a cheap auto to the hospital"}'` |
 | `POST /api/confirm` | one-tap booking `{ "taxi_id": "..." }` |
 | `GET /api/fleet` | live fleet snapshot (the UI board) |
 | `GET /api/health` | service + model readiness |

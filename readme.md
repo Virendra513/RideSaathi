@@ -18,7 +18,7 @@ Our long-term vision is to connect cabs, autos, bikes, buses, metros, trains and
 ##  Built - how it works
 
 ```
- Browser (mic button)                    Docker container (port 8000)
+ Browser (mic button)                    Docker container (port 8009)
  ┌────────────────────┐   webm/ogg   ┌──────────────────────────────────────────┐
  │  app.js            │ ───────────► │ FastAPI  POST /api/ask                    │
  │  MediaRecorder     │              │        │                                 │
@@ -41,7 +41,7 @@ Our long-term vision is to connect cabs, autos, bikes, buses, metros, trains and
 
 ```bash
 docker compose up --build
-# → open http://localhost:8000
+# → open http://localhost:8009
 ```
 
 Models are read from `./model` and mounted read-only into the container - they are **not** downloaded at runtime. Model weights are too large for git (see `.gitignore`), so download them into the `model/` folder first:

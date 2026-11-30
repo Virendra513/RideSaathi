@@ -126,6 +126,10 @@ class TaxiFleet:
         with self._lock:
             for t in self.taxis:
                 if t["status"] == "booked":
+                    # Trip finishes: the vehicle rejoins the pool after a
+                    # few ticks, so a live feed never runs dry.
+                    if random.random() < 0.15:
+                        t["status"] = "available"
                     continue
                 t["eta_minutes"] = max(1, min(25, t["eta_minutes"] + random.choice([-1, 0, 0, 1])))
                 t["fare"] = max(20, t["fare"] + random.choice([-5, -5, 0, 0, 5, 5]))

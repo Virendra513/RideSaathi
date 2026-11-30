@@ -1,6 +1,7 @@
 # Ride Saathi
 
-We are trying to build a docker application # RideSaathi – Voice-First Mobility Companion
+*RideSaathi – One voice. Every journey. Accessible to everyone.*   
+
 
 Millions of elderly people, people with disabilities and rural communities across India struggle to book transportation independently. Whether travelling to hospitals, markets, workplaces or railway stations, they often find it difficult to navigate multiple apps, compare fares, enter locations and understand booking confirmations. This problem occurs during everyday travel, particularly for people with limited digital literacy or who are more comfortable speaking regional languages.
 
@@ -10,7 +11,7 @@ Voice is the primary interface, not an additional feature. Users should not need
 
 Our long-term vision is to connect cabs, autos, bikes, buses, metros, trains and flights through one accessible voice interface, making independent travel possible for everyone.
 
-*RideSaathi – One voice. Every journey. Accessible to everyone.*   
+
 
 ---
 
@@ -30,11 +31,11 @@ Our long-term vision is to connect cabs, autos, bikes, buses, metros, trains and
                                      └──────────────────────────────────────────┘
 ```
 
-- **Voice in** — Parakeet TDT 0.6B v3 (`model/parakeet-tdt-0.6b-v3`), multilingual incl. Indian languages. Audio is decoded with ffmpeg, so webm/ogg/mp3 all work.
-- **Understanding** — the fine-tuned `xlm-roberta-qa` answers the user's question *over a natural-language snapshot of the live fleet* (driver names, plates, fares, ETAs). It extracts the concrete vehicle, which is matched back to the fleet data. Multilingual keyword heuristics (Hindi/English/Tamil/Telugu/Kannada/Marathi) detect intent (book / cheap / fast / destination).
-- **Taxi data** — no real taxi API exists, so `app/fleet.py` runs a **simulated live provider feed** seeded from `data/taxi_fleet.json`: every 5 s fares drift, ETAs wiggle, vehicles join/leave — exactly what a real provider API would return. Booking, driver details and the family-member notification all come from this feed.
-- **Voice out** — the reply is returned as text **and** spoken by the browser (`speechSynthesis`, hi-IN/en-IN voice picked from the user's language).
-- **LangGraph** — `app/graph.py` wires it as `transcribe → understand → (book) → respond`.
+- **Voice in** - Parakeet TDT 0.6B v3 (`model/parakeet-tdt-0.6b-v3`), multilingual incl. Indian languages. Audio is decoded with ffmpeg, so webm/ogg/mp3 all work.
+- **Understanding** - the fine-tuned `xlm-roberta-qa` answers the user's question *over a natural-language snapshot of the live fleet* (driver names, plates, fares, ETAs). It extracts the concrete vehicle, which is matched back to the fleet data. Multilingual keyword heuristics (Hindi/English/Tamil/Telugu/Kannada/Marathi) detect intent (book / cheap / fast / destination).
+- **Taxi data** - no real taxi API exists, so `app/fleet.py` runs a **simulated live provider feed** seeded from `data/taxi_fleet.json`: every 5 s fares drift, ETAs wiggle, vehicles join/leave — exactly what a real provider API would return. Booking, driver details and the family-member notification all come from this feed.
+- **Voice out** - the reply is returned as text **and** spoken by the browser (`speechSynthesis`, hi-IN/en-IN voice picked from the user's language).
+- **LangGraph** - `app/graph.py` wires it as `transcribe → understand → (book) → respond`.
 
 ### Run it (Docker)
 

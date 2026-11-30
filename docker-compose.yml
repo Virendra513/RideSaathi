@@ -1,0 +1,33 @@
+services:
+  ridesaathi:
+    build: .
+    container_name: ridesaathi
+    ports:
+      - "8009:8000"
+    volumes:
+      # Models ship with the repo and are read-only inside the container:
+      #   /model/parakeet-tdt-0.6b-v3  (speech to text)
+      #   /model/xlm-roberta-qa        (multilingual QA)
+      - ./model:/model:ro
+    environment:
+      - OMP_NUM_THREADS=4
+      - ASR_MODEL_PATH=/model/parakeet-tdt-0.6b-v3
+      - QA_MODEL_PATH=/model/xlm-roberta-qa
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    # -- GPU (optional) ------------------------------------------------
+    # The image is built with CPU torch by default. For GPU inference:
+    #   1) rebuild with CUDA torch (see comment in the Dockerfile),
+    #   2) uncomment the block below.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]

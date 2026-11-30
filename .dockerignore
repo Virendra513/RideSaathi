@@ -1,0 +1,8 @@
+model/
+recordings_transcription/
+*.ipynb
+.git/
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,65 @@
+{
+  "city": "Bengaluru",
+  "currency": "INR",
+  "driver_names": [
+    "Ravi Kumar",
+    "Suresh Yadav",
+    "Anita Sharma",
+    "Irfan Khan",
+    "Lakshmi Devi",
+    "Vikram Singh",
+    "Kavitha Rao",
+    "Deepak Verma",
+    "Sunita Patil",
+    "Mohammed Salim",
+    "Priya Nair",
+    "Arjun Reddy"
+  ],
+  "plate_states": ["KA", "TN", "MH", "DL", "TS", "KL"],
+  "vehicle_mix": ["auto", "auto", "cab", "cab", "bike"],
+  "fare_ranges": {
+    "auto": [80, 180],
+    "cab": [150, 350],
+    "bike": [40, 90]
+  },
+  "family_members": [
+    "Ramesh (son)",
+    "Priya (daughter)",
+    "Anil (nephew)",
+    "Sita (sister)"
+  ],
+  "destinations": [
+    {
+      "name": "City Hospital",
+      "aliases": ["hospital", "aspataal", "aspatal", "aspatalu", "ospitaru", "ospitaru", "अस्पताल", "हॉस्पिटल"]
+    },
+    {
+      "name": "Central Market",
+      "aliases": ["market", "bazaar", "bazar", "सब्ज़ी", "बाज़ार"]
+    },
+    {
+      "name": "Railway Station",
+      "aliases": ["station", "railway", "स्टेशन", "रेलवे स्टेशन", "स्टेഷन"]
+    },
+    {
+      "name": "My Office",
+      "aliases": ["office", "ऑफिस", "ओफिस"]
+    },
+    {
+      "name": "Bus Stand",
+      "aliases": ["bus stop", "bus stand", "बस स्टॉप", "बस"]
+    },
+    {
+      "name": "Home",
+      "aliases": ["home", "ghar", "घर"]
+    }
+  ],
+  "seed_taxis": [
+    { "driver": "Ravi Kumar",   "vehicle_type": "auto", "plate": "KA 01 AB 1234", "fare": 145, "eta_minutes": 4, "rating": 4.8 },
+    { "driver": "Anita Sharma", "vehicle_type": "cab",  "plate": "KA 05 CD 5678", "fare": 260, "eta_minutes": 3, "rating": 4.7 },
+    { "driver": "Suresh Yadav", "vehicle_type": "auto", "plate": "KA 02 EF 9012", "fare": 130, "eta_minutes": 6, "rating": 4.5 },
+    { "driver": "Kavitha Rao",  "vehicle_type": "cab",  "plate": "KA 03 GH 3456", "fare": 285, "eta_minutes": 5, "rating": 4.9 },
+    { "driver": "Irfan Khan",   "vehicle_type": "bike", "plate": "KA 09 JK 7788", "fare": 60,  "eta_minutes": 7, "rating": 4.6 },
+    { "driver": "Deepak Verma", "vehicle_type": "auto", "plate": "KA 07 LM 2345", "fare": 150, "eta_minutes": 8, "rating": 4.4 }
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d9488">
+  <title>RideSaathi — One voice. Every journey.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗣️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🗣️</span>
+      <div class="brand-text">
+        <h1>RideSaathi</h1>
+        <p>One voice. Every journey.</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span id="loc" class="pill">📍 locating…</span>
+      <span id="health" class="pill">connecting…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="board" aria-label="Live vehicles nearby">
+      <div class="board-head">
+        <h2>Live near you</h2>
+        <span class="live"><i class="dot" aria-hidden="true"></i>auto-updating</span>
+      </div>
+      <div id="board-cards" class="cards"></div>
+    </section>
+
+    <section id="chat" class="chat" aria-live="polite" aria-label="Conversation">
+      <div class="welcome">
+        <div class="w-head">
+          <span class="w-emoji" aria-hidden="true">🙏</span>
+          <div>
+            <h2>Namaste, I'm <span class="grad">RideSaathi</span></h2>
+            <p>Your voice-first travel companion</p>
+          </div>
+        </div>
+        <p class="w-body">
+          Tell me where you want to go, and I'll find the best ride, book it,
+          and update your family. Speak naturally, or simply type below.
+        </p>
+        <div class="w-label">Try one of these</div>
+        <div class="w-ex">
+          <button class="w-btn" data-q="Take me to the hospital, book a cheap auto">🚑 Take me to the hospital, book a cheap auto</button>
+          <button class="w-btn" data-q="Book the fastest cab to my office">🚕 Book the fastest cab to my office</button>
+          <button class="w-btn" data-q="which cab is cheapest right now?">⚡ Which cab is cheapest?</button>
+          <button class="w-btn" data-q="मुझे अस्पताल ले चलो, सस्ता ऑटो बुक कर दो">🗣️ मुझे अस्पताल ले चलो, सस्ता ऑटो बुक कर दो</button>
+        </div>
+        <p class="w-hi">नमस्ते! कहाँ जाना है, बस बोलिए या नीचे टाइप कीजिए।</p>
+      </div>
+    </section>
+
+    <section id="booking" class="booking" hidden aria-label="Booking details"></section>
+  </main>
+
+  <footer class="dock">
+    <div class="dock-inner">
+      <div id="chips" class="chips" aria-label="Quick requests">
+        <button class="chip" data-q="Book a cheap auto to the hospital">🚑 Cheap auto to hospital</button>
+        <button class="chip" data-q="Book the fastest cab to my office">🚕 Fastest cab to office</button>
+        <button class="chip" data-q="मुझे अस्पताल ले चलो, सस्ता ऑटो बुक कर दो">🗣️ हिंदी में बुकिंग</button>
+      </div>
+
+      <button id="book-btn" class="btn-book" hidden></button>
+
+      <div id="status" role="status" class="status">Tap the mic, or type your request</div>
+
+      <div class="inputbar">
+        <input id="query" type="text" enterkeyhint="send" autocomplete="off" maxlength="300"
+               placeholder="Type your request… e.g. book a cheap auto to the market">
+        <button id="send" class="btn-send" aria-label="Send message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 19V5M12 5L5.5 11.5M12 5l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="mic" class="mic" aria-label="Start recording">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/>
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

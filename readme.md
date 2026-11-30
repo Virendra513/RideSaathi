@@ -1,3 +1,5 @@
+# Ride Saathi
+
 We are trying to build a docker application # RideSaathi – Voice-First Mobility Companion
 
 Millions of elderly people, people with disabilities and rural communities across India struggle to book transportation independently. Whether travelling to hospitals, markets, workplaces or railway stations, they often find it difficult to navigate multiple apps, compare fares, enter locations and understand booking confirmations. This problem occurs during everyday travel, particularly for people with limited digital literacy or who are more comfortable speaking regional languages.

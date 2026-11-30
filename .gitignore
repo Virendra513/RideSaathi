@@ -3,7 +3,7 @@
 !/model/.gitkeep
 
 # Runtime recordings and transcripts
-/recordings_transcription/
+/recordings_transcription/*
 
 # Python
 __pycache__/

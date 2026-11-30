@@ -41,7 +41,7 @@ function speak(text, lang) {
     .replace(/₹/g, " rupees ")
     .replace(/★/g, " star ")
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2190}-\u{21FF}]/gu, "")
-    .replace(/[—–-]{2,}/g, ", ")
+    .replace(/[-–-]{2,}/g, ", ")
     .replace(/\s{2,}/g, " ")
     .trim();
   if (!clean) return;

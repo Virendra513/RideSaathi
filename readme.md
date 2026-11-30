@@ -12,11 +12,6 @@ Our long-term vision is to connect cabs, autos, bikes, buses, metros, trains and
 
 *RideSaathi – One voice. Every journey. Accessible to everyone.*   
 
-User cdna give voice annd ask for help by cliking some button it will answer in voice
-
-So we have two llm which will be downloade in model file folder firsrt one is parakeet-tdt-0.6b-v3 which will convert real time voice from user to tnrnascrpit and onther llm is there xlm-roberta-qa which is QA llm will asnwer the query ; We nedd to create this applocation model will downlaodade awith compose  and app will work ; make some json which will have taxi information it will taxi bokked this no dat as per the user query; we do not have any taxi api so will make it work like this
-; wisper .ipynb can be taken refrence to buil this application make frontend back end and docker compose. Use langcahin or lang graph to connect for realtime answering ; answer later in text and voice for user query;
-
 ---
 
 ##  Built — how it works
